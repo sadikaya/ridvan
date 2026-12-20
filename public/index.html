@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ridvan – leg med tal</title>
+<meta name="description" content="Fire sjove regnespil for børn: fodr monsteret, hop med frøen, skær pizza og skyd meteorer.">
+<meta name="theme-color" content="#5ec8f2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/lilita-one-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-view="home">
+<header>
+  <a class="chip back" href="#" data-label="home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 20L20 6l15 14M10 17v17h20V17" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <h2 id="game-name" tabindex="-1"></h2>
+  <select id="level" class="chip" data-label="level"></select>
+  <div id="pips" aria-hidden="true"></div>
+  <button id="lang" class="chip"></button>
+  <button id="sound" class="chip" data-label="sound"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 15h7l10-9v28l-10-9H5z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path class="on" d="M28 13q5 7 0 14M33 8q9 12 0 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path class="off" d="M28 15l9 10M37 15l-9 10" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button>
+  <button id="stars" class="chip"></button>
+</header>
+
+<main id="home">
+  <div class="scenery" aria-hidden="true">
+    <svg class="sun" viewBox="0 0 200 200"><g class="rays" stroke="#ffd23f" stroke-width="14" stroke-linecap="round"><path d="M100 8V26M100 174v18M8 100h18M174 100h18M35 35l13 13M152 152l13 13M165 35l-13 13M48 152l-13 13"/></g><circle cx="100" cy="100" r="56" fill="#ffd23f" stroke="#1b1f3b" stroke-width="6"/><circle cx="80" cy="92" r="7" fill="#1b1f3b"/><circle cx="120" cy="92" r="7" fill="#1b1f3b"/><path d="M78 112q22 22 44 0" fill="none" stroke="#1b1f3b" stroke-width="6" stroke-linecap="round"/></svg>
+    <svg class="cloud c1" viewBox="0 0 200 100"><path d="M40 88Q6 88 12 62Q18 42 44 48Q54 12 92 20Q120 2 140 36Q184 30 188 62Q190 88 160 88Z" fill="#fff"/></svg>
+    <svg class="cloud c2" viewBox="0 0 200 100"><path d="M40 88Q6 88 12 62Q18 42 44 48Q54 12 92 20Q120 2 140 36Q184 30 188 62Q190 88 160 88Z" fill="#fff"/></svg>
+    <svg class="hills far" viewBox="0 0 1440 300" preserveAspectRatio="none"><path d="M0 150Q200 20 430 130T860 90T1440 120V300H0Z" fill="#8edc9a"/></svg>
+    <svg class="hills mid" viewBox="0 0 1440 300" preserveAspectRatio="none"><path d="M0 90Q360 -10 720 60T1440 40V300H0Z" fill="#5fcb74"/></svg>
+  </div>
+  <div class="hero">
+    <h1 class="sr">Ridvan</h1>
+    <div id="letters" role="group" data-label="letters"></div>
+    <button id="gumle" data-label="hats"></button>
+  </div>
+  <div class="ground">
+    <p class="tagline" data-t="tagline"></p>
+    <p class="hint" data-t="hint"></p>
+    <nav id="places"></nav>
+  </div>
+</main>
+
+<main id="game" hidden><div id="backdrop" aria-hidden="true"></div><div id="stage" class="stage"></div></main>
+
+<div id="toast" role="status"></div>
+<dialog id="result"></dialog>
+<dialog id="hats"></dialog>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<script src="js/i18n.js"></script>
+<script src="js/core.js"></script>
+<script src="js/art.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/games/monster.js"></script>
+<script src="js/games/frog.js"></script>
+<script src="js/games/pizza.js"></script>
+<script src="js/games/meteor.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

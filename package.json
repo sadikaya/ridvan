@@ -1,0 +1,8 @@
+{
+  "name": "ridvan",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "cf deploy ./public"
+  }
+}

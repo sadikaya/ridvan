@@ -1,0 +1,50 @@
+/* All text on the site, in Danish and English. Change the words here. */
+window.R = { games: [] };
+R.text = {
+  da: {
+    title: 'Ridvan – leg med tal',
+    tagline: 'Leg med tal!',
+    hint: 'Vælg et sted, og gå på opdagelse',
+    stars: 'Stjerner', sound: 'Lyd', home: 'Hjem', hats: 'Gumles hatte', level: 'Niveau',
+    close: 'Luk', hatLocked: '{n} stjerner', hatNone: 'Ingen hat',
+    hatNext: 'Du har {s} stjerner. Næste hat kræver {n}.', hatAll: 'Du har fundet alle hattene!',
+    letters: 'Tryk på bogstaverne',
+    yes: ['Ja!', 'Super!', 'Sejt!', 'Flot!', 'Præcis!'],
+    levelUp: 'Niveau {n}! Nu bliver det sværere.',
+    done: ['Godt kæmpet!', 'Flot klaret!', 'Helt fantastisk!'],
+    doneSub: '{n} af {m} i første forsøg', newHat: 'Ny hat til Gumle!', tryHat: 'Se hattene',
+    again: 'Spil igen', toHome: 'Til forsiden',
+    monster: 'Fodr Gumle', frog: 'Frøhop', pizza: 'Pizzabageren', meteor: 'Meteorregn',
+    mAsk: 'Jeg vil have præcis {n}!', mHelp: 'Giv Gumle mad, så tallene tilsammen bliver {n}.',
+    mSpit: 'Spyt ud', mOver: 'Bøvs! {n} var for meget.', mStuck: 'Hmm, det passer ikke. Få Gumle til at spytte ud!',
+    fAsk: 'Frøen hopper {h} gange. Hvor langt skal hvert hop være for at nå fluen på {n}?',
+    fWrong: '{h} hop på {s} giver {r}. Prøv igen!',
+    pAsk: 'Jeg vil gerne have {f} pizza, tak!', pCut: 'Skær pizzaen i', pLocked: 'Pizzaen er allerede skåret i {n} stykker.',
+    pTap: 'Tryk på de stykker, kunden skal have.', pServe: 'Servér!', pWrong: 'Hov, det er {f}. Jeg ville have {g}.',
+    pNone: 'Tallerkenen er tom! Tryk på nogle stykker.', pSlice: 'Stykke {n}',
+    sAsk: 'Skriv svaret, før meteoren lander!', sBoing: 'Boing! {q} = {a}', sMiss: '{n} rammer ikke. Prøv igen!', sDel: 'Slet'
+  },
+  en: {
+    title: 'Ridvan – play with numbers',
+    tagline: 'Play with numbers!',
+    hint: 'Pick a place and go exploring',
+    stars: 'Stars', sound: 'Sound', home: 'Home', hats: "Gumle's hats", level: 'Level',
+    close: 'Close', hatLocked: '{n} stars', hatNone: 'No hat',
+    hatNext: 'You have {s} stars. The next hat needs {n}.', hatAll: 'You found all the hats!',
+    letters: 'Tap the letters',
+    yes: ['Yes!', 'Super!', 'Cool!', 'Great!', 'Exactly!'],
+    levelUp: 'Level {n}! Now it gets trickier.',
+    done: ['Good effort!', 'Well played!', 'Absolutely fantastic!'],
+    doneSub: '{n} of {m} on the first try', newHat: 'A new hat for Gumle!', tryHat: 'See the hats',
+    again: 'Play again', toHome: 'Back home',
+    monster: 'Feed Gumle', frog: 'Frog Hop', pizza: 'Pizza Shop', meteor: 'Meteor Shower',
+    mAsk: 'I want exactly {n}!', mHelp: 'Feed Gumle so the numbers add up to {n}.',
+    mSpit: 'Spit it out', mOver: 'Burp! {n} was too much.', mStuck: "Hmm, that doesn't fit. Make Gumle spit it out!",
+    fAsk: 'The frog hops {h} times. How long must each hop be to reach the fly at {n}?',
+    fWrong: '{h} hops of {s} make {r}. Try again!',
+    pAsk: "I'd like {f} of a pizza, please!", pCut: 'Cut the pizza into', pLocked: 'The pizza is already cut into {n} slices.',
+    pTap: 'Tap the slices the customer should get.', pServe: 'Serve!', pWrong: "Oops, that's {f}. I wanted {g}.",
+    pNone: 'The plate is empty! Tap some slices.', pSlice: 'Slice {n}',
+    sAsk: 'Type the answer before the meteor lands!', sBoing: 'Boing! {q} = {a}', sMiss: '{n} misses. Try again!', sDel: 'Delete'
+  }
+};
