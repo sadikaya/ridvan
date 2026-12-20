@@ -125,7 +125,7 @@ const UI = {
         ['Besøgstal', 'Vi bruger Cloudflare Web Analytics til at se, hvor mange der besøger siden, og hvor hurtigt den indlæses. Browseren sender sidens adresse, den side man kom fra, browser, styresystem, enhedstype og indlæsningstid. Vi kan også se, hvilke lande besøgene kommer fra. Der bruges ingen cookies, og svar og resultater er ikke med.'],
         ['Når siden hentes', 'Siden ligger hos Cloudflare. Som på alle hjemmesider får serveren enhedens IP-adresse for at kunne sende siden. <a href="https://www.cloudflare.com/privacypolicy/">Læs Cloudflares privatlivspolitik</a>.'],
         ['Slet det igen', 'Tryk på "Slet alt" under <a href="/?lang=da#grown">Til de voksne</a> for at slette stjerner og resultater. Ryd browserens data for ridvan.dk for at slette det hele.'],
-        ['Kontakt', 'Har du spørgsmål om siden eller privatliv, så skriv til <!--email_off--><a href="mailto:kontakt@ridvan.dk">kontakt@ridvan.dk</a><!--/email_off-->. Vi bruger kun din mail til at svare dig.']] } },
+        ['Kontakt', 'Siden drives af ridvan.dk. Har du spørgsmål om siden eller privatliv, så skriv til <!--email_off--><a href="mailto:kontakt@ridvan.dk">kontakt@ridvan.dk</a><!--/email_off-->. Vi bruger kun din mail til at svare dig.']] } },
   en: { base: '/en/', home: '/?lang=en', all: 'All games', play: 'Play now', playBoss: 'Collect stars and find the castle', how: 'How to play', levels: 'The five levels', why: 'Why it works', good: 'Good to know', more: 'More games', other: 'Dansk', practise: 'Practices',
     facts: ['Free, with no ads or account', 'Runs in the browser on tablets, phones and computers', 'Moves up a level after three right in a row, and down after two tricky ones', 'Works offline once the site has been opened'],
     bossFacts: 'The difficulty follows the boss instead of a level',
@@ -139,7 +139,7 @@ const UI = {
         ['Visitor statistics', 'We use Cloudflare Web Analytics to see how many people visit and how fast the site loads. The browser sends the page address, the page you came from, browser, operating system, device type and loading time. We can also see which countries visits come from. No cookies are used, and answers and results are not included.'],
         ['When the site loads', 'The site is hosted by Cloudflare. As with every website, the server receives the IP address of the device so it can send the page. <a href="https://www.cloudflare.com/privacypolicy/">Read the Cloudflare privacy policy</a>.'],
         ['Deleting it', 'Press "Delete everything" under <a href="/?lang=en#grown">For grown-ups</a> to delete stars and results. To remove everything, clear the browser data for ridvan.dk.'],
-        ['Contact', 'Questions about the site or privacy? Write to <!--email_off--><a href="mailto:kontakt@ridvan.dk">kontakt@ridvan.dk</a><!--/email_off-->. We only use your email to reply to you.']] } }
+        ['Contact', 'This site is run by ridvan.dk. Questions about the site or privacy? Write to <!--email_off--><a href="mailto:kontakt@ridvan.dk">kontakt@ridvan.dk</a><!--/email_off-->. We only use your email to reply to you.']] } }
 };
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
