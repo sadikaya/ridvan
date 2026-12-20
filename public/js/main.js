@@ -20,6 +20,7 @@
       if (trail === 'RIDVAN') { trail = ''; setTimeout(() => { sfx.fanfare(); R.confetti(160); $$('.letter').forEach((l, j) => setTimeout(() => R.bump(l, 'spin', 1000), j * 110)); R.bump($('#gumle .monster'), 'happy', 2500); }, 450); }
     }; });
     $('#places').innerHTML = R.games.filter(g => g.id !== 'boss').map(g => `<a class="place place-${g.id}" href="#${g.id}">${R.place[g.id]}<span>${t(g.id)}</span></a>`).join('');
+    $('#guides').innerHTML = Object.entries(R.guides).map(([id, u]) => `<a href="${u[state.lang]}">${t(id)}</a>`).join('');
     drawBoss(); drawGumle();
   };
   const drawBoss = () => {
@@ -101,6 +102,11 @@
       eye.lastElementChild.setAttribute('transform', `translate(${(dx / m * k).toFixed(1)} ${(dy / m * k).toFixed(1)})`);
     });
   }, { passive: true });
+
+  /* Links from the readable pages say which language to open in */
+  const want = new URLSearchParams(location.search).get('lang');
+  if (R.text[want]) { state.lang = want; R.save(); }
+  if (location.search) history.replaceState(null, '', location.pathname + location.hash);
 
   drawAll();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});

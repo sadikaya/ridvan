@@ -30,6 +30,10 @@ Open `public/index.html` in a browser.
 | The games and their difficulty levels | `public/js/games/` |
 | Colours and animation | `public/css/style.css` |
 
+## Pages for search engines and AI assistants
+
+The games need JavaScript, so each one also has a plain page with a description (`/spil/` in Danish, `/en/` in English). Their text lives in `scripts/pages.mjs`. After changing it, or a drawing on the front page, run `npm run pages`. That also writes `sitemap.xml`, `robots.txt` and `llms.txt`.
+
 ## Deploy
 
 A push to `main` publishes the site once the `CLOUDFLARE_API_TOKEN` secret is set in GitHub. By hand, `npm run deploy` publishes `public/` to Cloudflare Workers (needs the [`cf` CLI](https://developers.cloudflare.com/cf/)).

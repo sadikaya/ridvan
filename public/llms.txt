@@ -1,0 +1,32 @@
+# ridvan.dk
+
+> ridvan.dk is nine free cartoon math games in English and Danish. They suit children of roughly 7 to 11 best and run right in the browser. Nine free math games for kids: addition, subtraction, times tables, division, fractions, telling time, money and area. No ads, accounts or tracking.
+
+- Price: free. No ads, accounts, chat or tracking.
+- Languages: Danish and English.
+- Platform: any modern browser on tablet, phone or computer. Works offline after the first visit.
+- Progress is stored only in the browser.
+
+## Free math games for kids (English)
+
+- [Feed Gumle](https://ridvan.dk/en/feed-gumle/): Feed Gumle is a free addition game for kids. Gumle the monster wants exactly one number, and the child picks foods that add up to it.
+- [Frog Hop](https://ridvan.dk/en/frog-hop/): Frog Hop is a free times tables game for kids. The frog hops a set number of times, and the child works out how long each hop must be to reach the fly.
+- [Pizza Shop](https://ridvan.dk/en/pizza-shop/): Pizza Shop is a free fractions game for kids. Customers order, say, 3/4 of a pizza, and the child cuts it and serves the right number of slices.
+- [Meteor Shower](https://ridvan.dk/en/meteor-shower/): Meteor Shower is a free mental math game for kids. A meteor carrying a problem falls from the sky, and the child types the answer to blast it.
+- [Cuckoo Clock](https://ridvan.dk/en/cuckoo-clock/): Cuckoo Clock is a free game where kids learn to tell the time. The child sets the hands of a cuckoo clock to times such as "quarter past five".
+- [Corner Shop](https://ridvan.dk/en/corner-shop/): Corner Shop is a free money game for kids. The child pays with Danish coins and notes and gives customers the right change.
+- [Bunny Garden](https://ridvan.dk/en/bunny-garden/): Bunny Garden is a free game about area and perimeter. The child draws a garden on a grid with the right number of squares or metres of fence.
+- [Duel for Two](https://ridvan.dk/en/duel-for-two/): Duel for Two is a free math game for two players on the same tablet or computer. Every right answer pulls Gumle towards your side.
+- [Boss Castle](https://ridvan.dk/en/boss-castle/): Boss Castle is a free math game where kids mix addition, subtraction, multiplication and division to beat three bosses, unlocked with stars from the other games.
+
+## Gratis matematikspil for børn (dansk)
+
+- [Fodr Gumle](https://ridvan.dk/spil/fodr-gumle/): Fodr Gumle er et gratis plusspil for børn. Monsteret Gumle vil have præcis et bestemt tal, og barnet vælger mad, så tallene tilsammen rammer det.
+- [Frøhop](https://ridvan.dk/spil/froehop/): Frøhop er et gratis gangespil for børn. Frøen hopper et bestemt antal gange, og barnet finder ud af, hvor langt hvert hop skal være for at nå fluen.
+- [Pizzabageren](https://ridvan.dk/spil/pizzabageren/): Pizzabageren er et gratis brøkspil for børn. Kunderne bestiller for eksempel 3/4 pizza, og barnet skærer pizzaen og serverer det rigtige antal stykker.
+- [Meteorregn](https://ridvan.dk/spil/meteorregn/): Meteorregn er et gratis spil i hovedregning for børn. En meteor med et regnestykke falder ned, og barnet skriver svaret for at skyde den i stykker.
+- [Kukuret](https://ridvan.dk/spil/kukuret/): Kukuret er et gratis spil, hvor børn lærer klokken. Barnet stiller viserne på et kukur efter danske udtryk som "halv fire" og "fem minutter i halv seks".
+- [Købmanden](https://ridvan.dk/spil/koebmanden/): Købmanden er et gratis pengespil for børn. Barnet betaler med danske mønter og sedler og giver kunderne de rigtige byttepenge tilbage.
+- [Kaninhaven](https://ridvan.dk/spil/kaninhaven/): Kaninhaven er et gratis spil om areal og omkreds. Barnet tegner en have på et gitter, så den får det rigtige antal felter eller meter hegn.
+- [Duel for to](https://ridvan.dk/spil/duel/): Duel for to er et gratis matematikspil for to spillere på samme tablet eller computer. Hvert rigtigt svar trækker Gumle over mod din side.
+- [Boss-slottet](https://ridvan.dk/spil/boss-slottet/): Boss-slottet er et gratis matematikspil, hvor børn blander plus, minus, gange og division for at slå tre bosser. De låses op med stjerner fra de andre spil.

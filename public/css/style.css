@@ -319,3 +319,7 @@ body[data-view=clock]{background:#5fcb74}body[data-view=shop]{background:#c9824a
 /* Safari sizes a percentage-height drawing in a flexible box differently, so pin it to the box */
 .m-seat{position:relative;width:100%}.m-seat .monster{position:absolute;inset:0;width:100%;height:100%}
 select.chip{appearance:none;-webkit-appearance:none;padding-right:32px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5L6 6l4.5-4.5' fill='none' stroke='%231b1f3b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 13px center/12px}
+
+/* About, at the bottom of the front page */
+#about{max-width:720px;margin:44px auto 0}#about h2{margin-bottom:8px}#about p+p{margin-top:12px}
+#guides{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px}#guides a{color:var(--ink);padding:9px 0;font-weight:800}

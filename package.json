@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "pages": "node scripts/pages.mjs",
     "deploy": "cf deploy ./public"
   }
 }

@@ -2,7 +2,8 @@
 window.R = { games: [] };
 R.text = {
   da: {
-    title: 'Ridvan – leg med tal',
+    title: 'Gratis matematikspil for børn | Ridvan – leg med tal',
+    abTitle: 'Gratis matematikspil for børn', abText: 'Her er ni spil, hvor børn på cirka 7 til 11 år øver plus, minus, gange, division, brøker, klokken, penge og areal. Alt er gratis, og der er ingen reklamer, konto eller sporing.', abMore: 'Læs mere om hvert spil:',
     tagline: 'Leg med tal!',
     hint: 'Vælg et sted, og gå på opdagelse',
     stars: 'Stjerner', sound: 'Lyd', home: 'Hjem', hats: 'Gumles hatte', level: 'Niveau',
@@ -33,7 +34,8 @@ R.text = {
     sAsk: 'Skriv svaret, før meteoren lander!', sBoing: 'Boing! {q} = {a}', sMiss: '{n} rammer ikke. Prøv igen!', sDel: 'Slet'
   },
   en: {
-    title: 'Ridvan – play with numbers',
+    title: 'Free math games for kids | Ridvan – play with numbers',
+    abTitle: 'Free math games for kids', abText: 'Here are nine games where children of roughly 7 to 11 practice addition, subtraction, times tables, division, fractions, telling time, money and area. Everything is free, with no ads, accounts or tracking.', abMore: 'Read more about each game:',
     tagline: 'Play with numbers!',
     hint: 'Pick a place and go exploring',
     stars: 'Stars', sound: 'Sound', home: 'Home', hats: "Gumle's hats", level: 'Level',

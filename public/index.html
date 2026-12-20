@@ -3,8 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ridvan – leg med tal</title>
-<meta name="description" content="Fire sjove regnespil for børn: fodr monsteret, hop med frøen, skær pizza og skyd meteorer.">
+<title>Gratis matematikspil for børn | Ridvan – leg med tal</title>
+<meta name="description" content="Ni gratis matematikspil for børn: plus, minus, gange, division, brøker, klokken, penge og areal. Uden reklamer, konto eller sporing. På dansk og engelsk.">
+<link rel="canonical" href="https://ridvan.dk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ridvan.dk">
+<meta property="og:locale" content="da_DK">
+<meta property="og:title" content="Gratis matematikspil for børn | Ridvan – leg med tal">
+<meta property="og:description" content="Ni gratis matematikspil for børn: plus, minus, gange, division, brøker, klokken, penge og areal. Uden reklamer, konto eller sporing. På dansk og engelsk.">
+<meta property="og:url" content="https://ridvan.dk/">
+<meta property="og:image" content="https://ridvan.dk/images/share-da.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://ridvan.dk/#site","name":"ridvan.dk","alternateName":"Ridvan – leg med tal","url":"https://ridvan.dk/","inLanguage":["da","en"]},{"@type":"WebApplication","name":"Ridvan – leg med tal","url":"https://ridvan.dk/","description":"Ni gratis matematikspil for børn: plus, minus, gange, division, brøker, klokken, penge og areal. Uden reklamer, konto eller sporing. På dansk og engelsk.","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":["da","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"DKK"},"image":"https://ridvan.dk/images/share-da.jpg","isPartOf":{"@id":"https://ridvan.dk/#site"}}]}</script>
 <meta name="theme-color" content="#5ec8f2">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -39,11 +51,17 @@
     <button id="gumle" data-label="hats"></button>
   </div>
   <div class="ground">
-    <p class="tagline" data-t="tagline"></p>
-    <p class="hint" data-t="hint"></p>
+    <p class="tagline" data-t="tagline">Leg med tal!</p>
+    <p class="hint" data-t="hint">Vælg et sted, og gå på opdagelse</p>
     <nav id="places"></nav>
     <a id="boss-place" href="#boss"></a>
-    <a class="grown-link" href="#grown" data-t="grown"></a>
+    <section id="about">
+      <h2 data-t="abTitle">Gratis matematikspil for børn</h2>
+      <p data-t="abText">Her er ni spil, hvor børn på cirka 7 til 11 år øver plus, minus, gange, division, brøker, klokken, penge og areal. Alt er gratis, og der er ingen reklamer, konto eller sporing.</p>
+      <p data-t="abMore">Læs mere om hvert spil:</p>
+      <nav id="guides"><!--guides--><a href="/spil/fodr-gumle/">Fodr Gumle</a><a href="/spil/froehop/">Frøhop</a><a href="/spil/pizzabageren/">Pizzabageren</a><a href="/spil/meteorregn/">Meteorregn</a><a href="/spil/kukuret/">Kukuret</a><a href="/spil/koebmanden/">Købmanden</a><a href="/spil/kaninhaven/">Kaninhaven</a><a href="/spil/duel/">Duel for to</a><a href="/spil/boss-slottet/">Boss-slottet</a><!--/guides--></nav>
+    </section>
+    <a class="grown-link" href="#grown" data-t="grown">Til de voksne</a>
   </div>
 </main>
 
@@ -56,6 +74,7 @@
 <dialog id="hats"></dialog>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <script src="js/i18n.js"></script>
+<script src="js/guides.js"></script>
 <script src="js/core.js"></script>
 <script src="js/art.js"></script>
 <script src="js/art2.js"></script>
