@@ -36,7 +36,7 @@ R.register({ id: 'monster', tasks: 6, mount(stage, api) {
       busy = false; show(); busy = true;
       sfx.good(); mon.classList.add('happy'); R.confetti(45);
       api.say(`${api.yes()} ${eaten.map(e => e.n).join(' + ')} = <b>${target}</b>`, 'good');
-      return api.done(clean);
+      return api.done(clean, { kind: 'add' });
     }
     show();
     if (sum > target) {

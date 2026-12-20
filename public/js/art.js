@@ -15,6 +15,7 @@
     wizard: `<path d="M76 54Q104 -8 152 -44Q140 -8 166 54Z" fill="#1f7f8c" ${s()}/><path d="M46 60Q120 34 196 58Q120 86 46 60Z" fill="#17636e" ${s()}/><path d="M118 12l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#ffd23f"/><circle cx="138" cy="-10" r="4" fill="#ffd23f"/>`,
     space: `<circle cx="120" cy="106" r="100" fill="#bfeaff" fill-opacity=".32" ${s()}/><path d="M50 62Q66 32 98 22" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M120 6V-24" ${s()}/><circle cx="120" cy="-28" r="9" fill="#ff5a4e" ${s(5)}/>`
   };
+  R.hatArtwork = hats;
   R.hats = [['none', 0], ['cap', 3], ['party', 6], ['crown', 10], ['viking', 15], ['pirate', 21], ['wizard', 28], ['space', 36]];
 
   R.monster = ({ color = '#ff8fc0', dark = '#e56aa3', hat = 'none', belly = false, cls = '' } = {}) => {

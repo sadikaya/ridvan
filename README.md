@@ -5,9 +5,16 @@ A cartoon playground for playing with math, in Danish and English: **https://rid
 - **Fodr Gumle**: feed the monster foods that add up to exactly the right number
 - **Frøhop**: choose the hop length that lands the frog on the fly
 - **Pizzabageren**: cut and serve fractions of a pizza
-- **Meteorregn**: solve the sum before the meteor lands
+- **Meteorregn**: solve the problem before the meteor lands
+- **Kukuret**: set the hands of the cuckoo clock
+- **Købmanden**: pay and give change in kroner
+- **Kaninhaven**: draw gardens with the right area and fence
+- **Duel for to**: two players, one screen, a tug-of-war
+- **Boss-slottet**: three bosses, all four kinds of problems
 
-Plain HTML, CSS and JavaScript with no build step. No tracking, ads or accounts; stars are saved in the browser.
+Missed problems come back more often until they are solved. The page for grown-ups (`#grown`) shows what has been practiced.
+
+Plain HTML, CSS and JavaScript with no build step. No tracking, ads or accounts; everything is saved in the browser. Works offline once it has been opened.
 
 ## Run it
 
@@ -18,12 +25,15 @@ Open `public/index.html` in a browser.
 | What | Where |
 |---|---|
 | All the words, Danish and English | `public/js/i18n.js` |
-| Drawings and hats | `public/js/art.js` |
+| Drawings and hats | `public/js/art.js`, `public/js/art2.js` |
+| Meteor, duel and boss problems, and the practice memory | `public/js/problems.js` |
 | The games and their difficulty levels | `public/js/games/` |
 | Colours and animation | `public/css/style.css` |
 
 ## Deploy
 
-`npm run deploy` publishes `public/` to Cloudflare Workers (needs the [`cf` CLI](https://developers.cloudflare.com/cf/)).
+A push to `main` publishes the site once the `CLOUDFLARE_API_TOKEN` secret is set in GitHub. By hand, `npm run deploy` publishes `public/` to Cloudflare Workers (needs the [`cf` CLI](https://developers.cloudflare.com/cf/)).
+
+New files must also be added to the list in `public/sw.js`, or they won't work offline.
 
 Fonts: Lilita One and Baloo 2, under the SIL Open Font License (see `public/fonts/`).

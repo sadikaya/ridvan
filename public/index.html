@@ -7,6 +7,9 @@
 <meta name="description" content="Fire sjove regnespil for børn: fodr monsteret, hop med frøen, skær pizza og skyd meteorer.">
 <meta name="theme-color" content="#5ec8f2">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Ridvan">
 <link rel="preload" href="fonts/lilita-one-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -17,6 +20,7 @@
   <select id="level" class="chip" data-label="level"></select>
   <div id="pips" aria-hidden="true"></div>
   <button id="lang" class="chip"></button>
+  <button id="read" class="chip" data-label="read" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 8h30v19H19l-8 7v-7H5z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M12 15h16M12 20h10" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></button>
   <button id="sound" class="chip" data-label="sound"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 15h7l10-9v28l-10-9H5z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path class="on" d="M28 13q5 7 0 14M33 8q9 12 0 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path class="off" d="M28 15l9 10M37 15l-9 10" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button>
   <button id="stars" class="chip"></button>
 </header>
@@ -38,10 +42,14 @@
     <p class="tagline" data-t="tagline"></p>
     <p class="hint" data-t="hint"></p>
     <nav id="places"></nav>
+    <a id="boss-place" href="#boss"></a>
+    <a class="grown-link" href="#grown" data-t="grown"></a>
   </div>
 </main>
 
 <main id="game" hidden><div id="backdrop" aria-hidden="true"></div><div id="stage" class="stage"></div></main>
+
+<main id="grown-page" hidden></main>
 
 <div id="toast" role="status"></div>
 <dialog id="result"></dialog>
@@ -50,11 +58,18 @@
 <script src="js/i18n.js"></script>
 <script src="js/core.js"></script>
 <script src="js/art.js"></script>
+<script src="js/art2.js"></script>
+<script src="js/problems.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/games/monster.js"></script>
 <script src="js/games/frog.js"></script>
 <script src="js/games/pizza.js"></script>
 <script src="js/games/meteor.js"></script>
+<script src="js/games/clock.js"></script>
+<script src="js/games/shop.js"></script>
+<script src="js/games/garden.js"></script>
+<script src="js/games/duel.js"></script>
+<script src="js/games/boss.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
   const KEY = 'ridvan-v1';
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
-  R.state = Object.assign({ lang: 'da', sound: true, stars: 0, hat: 'none', levels: {} }, saved);
+  R.state = Object.assign({ lang: 'da', sound: true, stars: 0, hat: 'none', levels: {}, read: false, facts: {}, stats: {}, bosses: 0 }, saved);
   R.save = () => { try { localStorage.setItem(KEY, JSON.stringify(R.state)); } catch {} };
   R.t = (k, v = {}) => {
     const s = R.text[R.state.lang][k] ?? k;
@@ -84,6 +84,9 @@
     }
     if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
   };
+
+  /* A hat is earned with stars, or by beating a boss */
+  R.hasHat = ([, stars, boss]) => boss === undefined ? R.state.stars >= stars : R.state.bosses > boss;
 
   /* ---- Level: 3 clean answers in a row goes up, 2 misses in a row goes down ---- */
   R.level = id => R.state.levels[id]?.n || 1;

@@ -45,7 +45,7 @@ R.register({ id: 'pizza', tasks: 6, mount(stage, api) {
       const steps = order.map(f => fr(...f)).join(' + ');
       const same = order.length === 1 && order[0][0] === on.size && order[0][1] === n;
       api.say(`${api.yes()} ${steps}${same ? '' : ' = ' + fr(on.size, n)}`, 'good');
-      return api.done(clean);
+      return api.done(clean, { kind: 'frac', d: last });
     }
     clean = false; sfx.oops(); R.bump(face(), 'shake', 600);
     api.say(t('pWrong', { f: fr(on.size, n), g: order.map(f => fr(...f)).join(' + ') }), 'bad');
@@ -53,7 +53,7 @@ R.register({ id: 'pizza', tasks: 6, mount(stage, api) {
   };
 
   return { next(lv) {
-    let o; do { o = pick(levels[lv - 1]); } while (o === last);
+    let o = R.due(['frac'], lv)?.d; if (!o) do { o = pick(levels[lv - 1]); } while (o === last);
     last = o; [order, lock] = o;
     want = order.reduce(([a, b], [c, d]) => [a * d + c * b, b * d], [0, 1]);
     n = lock; on = new Set(); clean = true; busy = false;

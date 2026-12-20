@@ -33,7 +33,7 @@ R.register({ id: 'frog', tasks: 6, mount(stage, api) {
       fly.classList.add('eaten'); frog.classList.add('joy'); sfx.good(); R.confetti(45);
       btn.classList.add('right');
       api.say(`${api.yes()} <b>${hops} ${R.op.x()} ${s} = ${goal}</b>`, 'good');
-      return api.done(clean);
+      return api.done(clean, { kind: 'mul', d: [hops, size] });
     }
     clean = false; btn.disabled = true; sfx.splash();
     api.say(t('fWrong', { h: hops, s, r: `<b>${hops * s}</b>` }), 'bad');
@@ -43,7 +43,9 @@ R.register({ id: 'frog', tasks: 6, mount(stage, api) {
   };
 
   return { next(lv) {
-    do { [hops, size] = gen[lv - 1](); } while (hops + 'x' + size === prev);
+    const old = R.due(['mul'], lv, f => Math.min(...f.d) >= 2 && Math.min(...f.d) <= 10);
+    if (old) [hops, size] = old.d[0] <= 10 ? old.d : [old.d[1], old.d[0]];
+    else do { [hops, size] = gen[lv - 1](); } while (hops + 'x' + size === prev);
     prev = hops + 'x' + size;
     goal = hops * size; busy = false; clean = true;
     const set = new Set([size]);
