@@ -119,7 +119,12 @@ const UI = {
     lead: 'ridvan.dk er ni gratis matematikspil i tegneseriestil, på dansk og engelsk. Spillene passer bedst til børn på cirka 7 til 11 år og kører direkte i browseren.',
     who: 'Hvem er det til?', whoText: ['Spillene passer til børn, der er ved at lære plus og minus, gangetabeller, division, brøker, klokken eller at regne med penge. Hvert spil har fem niveauer, så det både kan bruges af den, der lige er begyndt, og den, der vil udfordres. I Boss-slottet bliver bosserne sværere i stedet.', 'Man kan ikke tabe. Svarer barnet forkert, viser spillet, hvad der skete, og man prøver igen. Opgaver, der driller, kommer oftere igen i de fleste spil.'],
     safe: 'Er det trygt?', safeText: ['Ja. Der er ingen reklamer, ingen konto og ingen chat. Stjerner og resultater gemmes kun i den browser, barnet spiller i. Siden "Til de voksne" viser, hvad der er øvet, og hvad der driller.'],
-    stats: 'Besøg tælles med Cloudflare Web Analytics, uden cookies.' },
+    privacy: { path: '/privatliv/', name: 'Privatliv', desc: 'Sådan passer ridvan.dk på privatlivet: ingen konto, reklamer eller cookies. Spilresultater bliver i browseren.',
+      lead: 'Man kan spille uden at fortælle, hvem man er. Der er ingen konto, reklamer, chat eller cookies.',
+      parts: [['Det bliver på jeres enhed', 'Stjerner, hatte, niveauer, sprog og lyd, og hvilke opgaver der er øvet, gemmes i browseren. Spillene gemmes også, så de virker uden internet. Intet af det sendes til os.'],
+        ['Besøgstal', 'Vi bruger Cloudflare Web Analytics til at se, hvor mange der besøger siden, og hvor hurtigt den indlæses. Browseren sender sidens adresse, den side man kom fra, browser, styresystem, enhedstype og indlæsningstid. Vi kan også se, hvilke lande besøgene kommer fra. Der bruges ingen cookies, og svar og resultater er ikke med.'],
+        ['Når siden hentes', 'Siden ligger hos Cloudflare. Som på alle hjemmesider får serveren enhedens IP-adresse for at kunne sende siden. <a href="https://www.cloudflare.com/privacypolicy/">Læs Cloudflares privatlivspolitik</a>.'],
+        ['Slet det igen', 'Tryk på "Slet alt" under <a href="/?lang=da#grown">Til de voksne</a> for at slette stjerner og resultater. Ryd browserens data for ridvan.dk for at slette det hele.']] } },
   en: { base: '/en/', home: '/?lang=en', all: 'All games', play: 'Play now', playBoss: 'Collect stars and find the castle', how: 'How to play', levels: 'The five levels', why: 'Why it works', good: 'Good to know', more: 'More games', other: 'Dansk', practise: 'Practices',
     facts: ['Free, with no ads or account', 'Runs in the browser on tablets, phones and computers', 'Moves up a level after three right in a row, and down after two tricky ones', 'Works offline once the site has been opened'],
     bossFacts: 'The difficulty follows the boss instead of a level',
@@ -127,7 +132,12 @@ const UI = {
     lead: 'ridvan.dk is nine free cartoon math games in English and Danish. They suit children of roughly 7 to 11 best and run right in the browser.',
     who: 'Who is it for?', whoText: ['The games suit children who are learning addition and subtraction, times tables, division, fractions, telling time or counting money. Each game has five levels, so it works both for beginners and for those who want a challenge. In Boss Castle, the bosses get harder instead.', 'There is no way to lose. After a wrong answer the game shows what happened, and you try again. In most of the games, tricky problems come back more often.'],
     safe: 'Is it safe?', safeText: ['Yes. There are no ads, no account and no chat. Stars and results are saved only in the browser the child plays in. The "For grown-ups" page shows what has been practiced and what is tricky.'],
-    stats: 'Visits are counted with Cloudflare Web Analytics, without cookies.' }
+    privacy: { path: '/en/privacy/', name: 'Privacy', desc: 'How ridvan.dk protects privacy: no accounts, ads or cookies. Game results stay in the browser.',
+      lead: 'You can play without telling us who you are. There are no accounts, ads, chat or cookies.',
+      parts: [['What stays on your device', 'Stars, hats, levels, language and sound settings, and which problems have been practiced are saved in the browser. The games are saved too, so they work offline. None of it is sent to us.'],
+        ['Visitor statistics', 'We use Cloudflare Web Analytics to see how many people visit and how fast the site loads. The browser sends the page address, the page you came from, browser, operating system, device type and loading time. We can also see which countries visits come from. No cookies are used, and answers and results are not included.'],
+        ['When the site loads', 'The site is hosted by Cloudflare. As with every website, the server receives the IP address of the device so it can send the page. <a href="https://www.cloudflare.com/privacypolicy/">Read the Cloudflare privacy policy</a>.'],
+        ['Deleting it', 'Press "Delete everything" under <a href="/?lang=en#grown">For grown-ups</a> to delete stars and results. To remove everything, clear the browser data for ridvan.dk.']] } }
 };
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -169,7 +179,7 @@ ${data.map(ld).join('\n')}
 <body>
 <header><a class="logo" href="${u.home}">Ridvan</a><a href="${u.base}">${u.all}</a><a href="${alt}" lang="${l === 'da' ? 'en' : 'da'}" hreflang="${l === 'da' ? 'en' : 'da'}">${u.other}</a></header>
 ${body}
-<footer><a href="${u.home}">ridvan.dk</a><p>${esc(u.stats)}</p></footer>
+<footer><a href="${u.home}">ridvan.dk</a><a href="${u.privacy.path}">${u.privacy.name}</a></footer>
 </body>
 </html>
 `;
@@ -200,13 +210,16 @@ for (const l of ['da', 'en']) {
 <section class="cols"><div><h2>${u.who}</h2>${u.whoText.map(p => `<p>${esc(p)}</p>`).join('')}</div><div><h2>${u.safe}</h2>${u.safeText.map(p => `<p>${esc(p)}</p>`).join('')}${list(u.facts)}</div></section></main>` });
 }
 
-/* Links in the "about" part of the front page, so they work without JavaScript */
-const idx = OUT + 'index.html';
-fs.writeFileSync(idx, fs.readFileSync(idx, 'utf8').replace(/<!--guides-->[\s\S]*?<!--\/guides-->/, `<!--guides-->${GAMES.map(g => `<a href="${url(g, 'da')}">${esc(name(g, 'da'))}</a>`).join('')}<!--/guides-->`));
-fs.writeFileSync(OUT + 'js/guides.js', `/* Made by scripts/pages.mjs */\nR.guides = ${JSON.stringify(Object.fromEntries(GAMES.map(g => [g.id, { da: url(g, 'da'), en: url(g, 'en') }])))};\n`);
+for (const l of ['da', 'en']) {
+  const p = UI[l].privacy, alt = UI[l === 'da' ? 'en' : 'da'].privacy.path;
+  paths.push([p.path, alt, l]);
+  page({ l, path: p.path, alt, title: `${p.name} | ridvan.dk`, desc: p.desc, data: [],
+    body: `<main><section class="top one"><div><h1>${p.name}</h1><p class="lead">${p.lead}</p></div></section>
+<section class="cols">${p.parts.map(([h, x]) => `<div><h2>${h}</h2><p>${x}</p></div>`).join('')}</section></main>` });
+}
 
 const both = [['/', null, 'da'], ...paths];
 fs.writeFileSync(OUT + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${both.map(([p, alt, l]) => `<url><loc>${SITE}${p}</loc>${alt ? `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${p}"/><xhtml:link rel="alternate" hreflang="${l === 'da' ? 'en' : 'da'}" href="${SITE}${alt}"/>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(OUT + 'robots.txt', `User-agent: *\nContent-Signal: search=yes, ai-input=yes\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-fs.writeFileSync(OUT + 'llms.txt', `# ridvan.dk\n\n> ${UI.en.lead} ${UI.en.desc}\n\n- Price: free. No ads, accounts or chat.\n- Languages: Danish and English.\n- Platform: any modern browser on tablet, phone or computer. Works offline after the first visit.\n- Progress is stored only in the browser.\n- ${UI.en.stats}\n\n${['en', 'da'].map(l => `## ${UI[l].title} (${l === 'en' ? 'English' : 'dansk'})\n\n${GAMES.map(g => `- [${name(g, l)}](${SITE}${url(g, l)}): ${g[l].lead}`).join('\n')}`).join('\n\n')}\n`);
+fs.writeFileSync(OUT + 'llms.txt', `# ridvan.dk\n\n> ${UI.en.lead} ${UI.en.desc}\n\n- Price: free. No ads, accounts or chat.\n- Languages: Danish and English.\n- Platform: any modern browser on tablet, phone or computer. Works offline after the first visit.\n- Progress is stored only in the browser.\n- Privacy: ${SITE}${UI.en.privacy.path}\n\n${['en', 'da'].map(l => `## ${UI[l].title} (${l === 'en' ? 'English' : 'dansk'})\n\n${GAMES.map(g => `- [${name(g, l)}](${SITE}${url(g, l)}): ${g[l].lead}`).join('\n')}`).join('\n\n')}\n`);
 console.log(both.length, 'addresses in the sitemap');

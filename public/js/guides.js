@@ -1,2 +1,0 @@
-/* Made by scripts/pages.mjs */
-R.guides = {"monster":{"da":"/spil/fodr-gumle/","en":"/en/feed-gumle/"},"frog":{"da":"/spil/froehop/","en":"/en/frog-hop/"},"pizza":{"da":"/spil/pizzabageren/","en":"/en/pizza-shop/"},"meteor":{"da":"/spil/meteorregn/","en":"/en/meteor-shower/"},"clock":{"da":"/spil/kukuret/","en":"/en/cuckoo-clock/"},"shop":{"da":"/spil/koebmanden/","en":"/en/corner-shop/"},"garden":{"da":"/spil/kaninhaven/","en":"/en/bunny-garden/"},"duel":{"da":"/spil/duel/","en":"/en/duel-for-two/"},"boss":{"da":"/spil/boss-slottet/","en":"/en/boss-castle/"}};

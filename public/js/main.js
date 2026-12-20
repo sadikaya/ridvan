@@ -20,7 +20,7 @@
       if (trail === 'RIDVAN') { trail = ''; setTimeout(() => { sfx.fanfare(); R.confetti(160); $$('.letter').forEach((l, j) => setTimeout(() => R.bump(l, 'spin', 1000), j * 110)); R.bump($('#gumle .monster'), 'happy', 2500); }, 450); }
     }; });
     $('#places').innerHTML = R.games.filter(g => g.id !== 'boss').map(g => `<a class="place place-${g.id}" href="#${g.id}">${R.place[g.id]}<span>${t(g.id)}</span></a>`).join('');
-    $('#guides').innerHTML = Object.entries(R.guides).map(([id, u]) => `<a href="${u[state.lang]}">${t(id)}</a>`).join('');
+    $('#about-link').href = t('uAbout'); $('#privacy-link').href = t('uPrivacy');
     drawBoss(); drawGumle();
   };
   const drawBoss = () => {
@@ -78,8 +78,8 @@
       <section><h2>${t('aDone')}</h2>${rows.length ? `<dl>${rows.map(k => { const { n, ok } = state.stats[k], p = Math.round(ok / n * 100); return `<dt>${topics[k]}</dt><dd><span class="bar"><i style="width:${p}%"></i></span>${t('aRow', { n, p })}</dd>`; }).join('')}</dl>` : `<p>${t('aNone')}</p>`}</section>
       <section><h2>${t('aTricky')}</h2>${facts.length ? `<p>${t('aTrickyTip')}</p><ul class="facts">${facts.map(f => `<li>${factText(f)}</li>`).join('')}</ul>` : `<p>${t('aTrickyNone')}</p>`}</section>
       <section><h2>${t('aApp')}</h2><p>${t('aAppIos')}</p><p>${t('aAppAnd')}</p><p>${t('aAppOff')}</p>${installer ? `<button class="btn go" id="install">${t('aInstall')}</button>` : ''}</section>
-      <section><h2>${t('aStats')}</h2><p>${t('aStatsText')}</p></section>
-      <section><h2>${t('aReset')}</h2><p>${t('aResetTip')}</p><button class="btn" id="reset">${t('aResetBtn')}</button></section>`;
+      <section><h2>${t('aReset')}</h2><p>${t('aResetTip')}</p><button class="btn" id="reset">${t('aResetBtn')}</button></section>
+      <p class="more"><a href="${t('uPrivacy')}">${t('privacy')}</a></p>`;
     if (installer) $('#install').onclick = async () => { installer.prompt(); await installer.userChoice; installer = null; drawGrown(); };
     $('#reset').onclick = () => { if (confirm(t('aSure'))) { const { lang, sound, read } = state; Object.assign(state, { lang, sound, read, stars: 0, hat: 'none', levels: {}, facts: {}, stats: {}, bosses: 0, duel: [1, 1] }); R.save(); drawAll(); } };
   };
