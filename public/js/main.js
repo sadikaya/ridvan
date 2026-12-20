@@ -78,6 +78,7 @@
       <section><h2>${t('aDone')}</h2>${rows.length ? `<dl>${rows.map(k => { const { n, ok } = state.stats[k], p = Math.round(ok / n * 100); return `<dt>${topics[k]}</dt><dd><span class="bar"><i style="width:${p}%"></i></span>${t('aRow', { n, p })}</dd>`; }).join('')}</dl>` : `<p>${t('aNone')}</p>`}</section>
       <section><h2>${t('aTricky')}</h2>${facts.length ? `<p>${t('aTrickyTip')}</p><ul class="facts">${facts.map(f => `<li>${factText(f)}</li>`).join('')}</ul>` : `<p>${t('aTrickyNone')}</p>`}</section>
       <section><h2>${t('aApp')}</h2><p>${t('aAppIos')}</p><p>${t('aAppAnd')}</p><p>${t('aAppOff')}</p>${installer ? `<button class="btn go" id="install">${t('aInstall')}</button>` : ''}</section>
+      <section><h2>${t('aStats')}</h2><p>${t('aStatsText')}</p></section>
       <section><h2>${t('aReset')}</h2><p>${t('aResetTip')}</p><button class="btn" id="reset">${t('aResetBtn')}</button></section>`;
     if (installer) $('#install').onclick = async () => { installer.prompt(); await installer.userChoice; installer = null; drawGrown(); };
     $('#reset').onclick = () => { if (confirm(t('aSure'))) { const { lang, sound, read } = state; Object.assign(state, { lang, sound, read, stars: 0, hat: 'none', levels: {}, facts: {}, stats: {}, bosses: 0, duel: [1, 1] }); R.save(); drawAll(); } };

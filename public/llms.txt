@@ -1,11 +1,12 @@
 # ridvan.dk
 
-> ridvan.dk is nine free cartoon math games in English and Danish. They suit children of roughly 7 to 11 best and run right in the browser. Nine free math games for kids: addition, subtraction, times tables, division, fractions, telling time, money and area. No ads, accounts or tracking.
+> ridvan.dk is nine free cartoon math games in English and Danish. They suit children of roughly 7 to 11 best and run right in the browser. Nine free math games for kids: addition, subtraction, times tables, division, fractions, telling time, money and area. No ads or accounts.
 
-- Price: free. No ads, accounts, chat or tracking.
+- Price: free. No ads, accounts or chat.
 - Languages: Danish and English.
 - Platform: any modern browser on tablet, phone or computer. Works offline after the first visit.
 - Progress is stored only in the browser.
+- Visits are counted with Cloudflare Web Analytics, without cookies.
 
 ## Free math games for kids (English)
 

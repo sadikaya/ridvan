@@ -113,19 +113,21 @@ const GAMES = [
 
 const UI = {
   da: { base: '/spil/', home: '/', all: 'Alle spil', play: 'Spil nu', playBoss: 'Saml stjerner, og find slottet', how: 'Sådan spiller man', levels: 'De fem niveauer', why: 'Derfor virker det', good: 'Godt at vide', more: 'Flere spil', other: 'English', practise: 'Træner',
-    facts: ['Gratis, uden reklamer, konto eller sporing', 'Virker i browseren på tablet, telefon og computer', 'Spillet går selv op i niveau efter tre rigtige i træk og ned efter to svære', 'Virker uden internet, når siden har været åbnet én gang'],
+    facts: ['Gratis, uden reklamer eller konto', 'Virker i browseren på tablet, telefon og computer', 'Spillet går selv op i niveau efter tre rigtige i træk og ned efter to svære', 'Virker uden internet, når siden har været åbnet én gang'],
     bossFacts: 'Sværhedsgraden følger bossen og ikke et niveau',
     title: 'Gratis matematikspil for børn', desc: 'Se alle ni matematikspil på ridvan.dk, og læs, hvad hvert spil træner: plus, gange, division, brøker, klokken, penge og areal. Gratis og uden reklamer.',
     lead: 'ridvan.dk er ni gratis matematikspil i tegneseriestil, på dansk og engelsk. Spillene passer bedst til børn på cirka 7 til 11 år og kører direkte i browseren.',
     who: 'Hvem er det til?', whoText: ['Spillene passer til børn, der er ved at lære plus og minus, gangetabeller, division, brøker, klokken eller at regne med penge. Hvert spil har fem niveauer, så det både kan bruges af den, der lige er begyndt, og den, der vil udfordres. I Boss-slottet bliver bosserne sværere i stedet.', 'Man kan ikke tabe. Svarer barnet forkert, viser spillet, hvad der skete, og man prøver igen. Opgaver, der driller, kommer oftere igen i de fleste spil.'],
-    safe: 'Er det trygt?', safeText: ['Ja. Der er ingen reklamer, ingen konto, ingen chat og ingen sporing. Stjerner og resultater gemmes kun i den browser, barnet spiller i. Siden "Til de voksne" viser, hvad der er øvet, og hvad der driller.'] },
+    safe: 'Er det trygt?', safeText: ['Ja. Der er ingen reklamer, ingen konto og ingen chat. Stjerner og resultater gemmes kun i den browser, barnet spiller i. Siden "Til de voksne" viser, hvad der er øvet, og hvad der driller.'],
+    stats: 'Besøg tælles med Cloudflare Web Analytics, uden cookies.' },
   en: { base: '/en/', home: '/?lang=en', all: 'All games', play: 'Play now', playBoss: 'Collect stars and find the castle', how: 'How to play', levels: 'The five levels', why: 'Why it works', good: 'Good to know', more: 'More games', other: 'Dansk', practise: 'Practices',
-    facts: ['Free, with no ads, account or tracking', 'Runs in the browser on tablets, phones and computers', 'Moves up a level after three right in a row, and down after two tricky ones', 'Works offline once the site has been opened'],
+    facts: ['Free, with no ads or account', 'Runs in the browser on tablets, phones and computers', 'Moves up a level after three right in a row, and down after two tricky ones', 'Works offline once the site has been opened'],
     bossFacts: 'The difficulty follows the boss instead of a level',
-    title: 'Free math games for kids', desc: 'Nine free math games for kids: addition, subtraction, times tables, division, fractions, telling time, money and area. No ads, accounts or tracking.',
+    title: 'Free math games for kids', desc: 'Nine free math games for kids: addition, subtraction, times tables, division, fractions, telling time, money and area. No ads or accounts.',
     lead: 'ridvan.dk is nine free cartoon math games in English and Danish. They suit children of roughly 7 to 11 best and run right in the browser.',
     who: 'Who is it for?', whoText: ['The games suit children who are learning addition and subtraction, times tables, division, fractions, telling time or counting money. Each game has five levels, so it works both for beginners and for those who want a challenge. In Boss Castle, the bosses get harder instead.', 'There is no way to lose. After a wrong answer the game shows what happened, and you try again. In most of the games, tricky problems come back more often.'],
-    safe: 'Is it safe?', safeText: ['Yes. There are no ads, no account, no chat and no tracking. Stars and results are saved only in the browser the child plays in. The "For grown-ups" page shows what has been practiced and what is tricky.'] }
+    safe: 'Is it safe?', safeText: ['Yes. There are no ads, no account and no chat. Stars and results are saved only in the browser the child plays in. The "For grown-ups" page shows what has been practiced and what is tricky.'],
+    stats: 'Visits are counted with Cloudflare Web Analytics, without cookies.' }
 };
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -167,7 +169,7 @@ ${data.map(ld).join('\n')}
 <body>
 <header><a class="logo" href="${u.home}">Ridvan</a><a href="${u.base}">${u.all}</a><a href="${alt}" lang="${l === 'da' ? 'en' : 'da'}" hreflang="${l === 'da' ? 'en' : 'da'}">${u.other}</a></header>
 ${body}
-<footer><a href="${u.home}">ridvan.dk</a></footer>
+<footer><a href="${u.home}">ridvan.dk</a><p>${esc(u.stats)}</p></footer>
 </body>
 </html>
 `;
@@ -206,5 +208,5 @@ fs.writeFileSync(OUT + 'js/guides.js', `/* Made by scripts/pages.mjs */\nR.guide
 const both = [['/', null, 'da'], ...paths];
 fs.writeFileSync(OUT + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${both.map(([p, alt, l]) => `<url><loc>${SITE}${p}</loc>${alt ? `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${p}"/><xhtml:link rel="alternate" hreflang="${l === 'da' ? 'en' : 'da'}" href="${SITE}${alt}"/>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(OUT + 'robots.txt', `User-agent: *\nContent-Signal: search=yes, ai-input=yes\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-fs.writeFileSync(OUT + 'llms.txt', `# ridvan.dk\n\n> ${UI.en.lead} ${UI.en.desc}\n\n- Price: free. No ads, accounts, chat or tracking.\n- Languages: Danish and English.\n- Platform: any modern browser on tablet, phone or computer. Works offline after the first visit.\n- Progress is stored only in the browser.\n\n${['en', 'da'].map(l => `## ${UI[l].title} (${l === 'en' ? 'English' : 'dansk'})\n\n${GAMES.map(g => `- [${name(g, l)}](${SITE}${url(g, l)}): ${g[l].lead}`).join('\n')}`).join('\n\n')}\n`);
+fs.writeFileSync(OUT + 'llms.txt', `# ridvan.dk\n\n> ${UI.en.lead} ${UI.en.desc}\n\n- Price: free. No ads, accounts or chat.\n- Languages: Danish and English.\n- Platform: any modern browser on tablet, phone or computer. Works offline after the first visit.\n- Progress is stored only in the browser.\n- ${UI.en.stats}\n\n${['en', 'da'].map(l => `## ${UI[l].title} (${l === 'en' ? 'English' : 'dansk'})\n\n${GAMES.map(g => `- [${name(g, l)}](${SITE}${url(g, l)}): ${g[l].lead}`).join('\n')}`).join('\n\n')}\n`);
 console.log(both.length, 'addresses in the sitemap');
