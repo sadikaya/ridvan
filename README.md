@@ -14,7 +14,7 @@ A cartoon playground for playing with math, in Danish and English: **https://rid
 
 Missed problems come back more often until they are solved. The page for grown-ups (`#grown`) shows what has been practiced.
 
-Plain HTML, CSS and JavaScript with no build step. No tracking, ads or accounts; everything is saved in the browser. Works offline once it has been opened.
+Plain HTML, CSS and JavaScript with no build step. No ads or accounts; progress is saved in the browser. Visits are counted with Cloudflare Web Analytics, which sets no cookies. Works offline once it has been opened.
 
 ## Run it
 
