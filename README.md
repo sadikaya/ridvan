@@ -20,6 +20,10 @@ Plain HTML, CSS and JavaScript with no build step. No ads or accounts; progress 
 
 Open `public/index.html` in a browser.
 
+## Test it
+
+`npm test` checks the links, the offline list and the generated pages, and opens every game at every level in Chrome or Firefox. Set `BROWSER` to choose another browser.
+
 ## Change it
 
 | What | Where |
@@ -32,11 +36,11 @@ Open `public/index.html` in a browser.
 
 ## Pages for search engines and AI assistants
 
-The games need JavaScript, so each one also has a plain page with a description (`/spil/` in Danish, `/en/` in English). Their text lives in `scripts/pages.mjs`. After changing it, or a drawing on the front page, run `npm run pages`. That also writes `sitemap.xml`, `robots.txt` and `llms.txt`.
+The games need JavaScript, so each one also has a plain page with a description (`/spil/` in Danish, `/en/` in English). Their text lives in `scripts/pages.mjs`. After changing it, or a drawing on the front page, run `npm run pages`. That also writes `404.html`, `sitemap.xml`, `robots.txt` and `llms.txt`.
 
 ## Deploy
 
-A push to `main` publishes the site once the `CLOUDFLARE_API_TOKEN` secret is set in GitHub. By hand, `npm run deploy` publishes `public/` to Cloudflare Workers (needs the [`cf` CLI](https://developers.cloudflare.com/cf/)).
+A push to `main` runs the tests and then publishes the site, once the `CLOUDFLARE_API_TOKEN` secret is set in GitHub. By hand, run `npm ci --ignore-scripts` once, and then `npm run deploy` publishes `public/` to Cloudflare Workers with the [`cf` CLI](https://developers.cloudflare.com/cf/). `package-lock.json` pins everything the CLI needs, and `cloudflare.config.ts` turns on the 404 page.
 
 New files must also be added to the list in `public/sw.js`, or they won't work offline.
 

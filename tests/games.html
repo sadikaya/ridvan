@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Tests</title>
+<iframe style="width:360px;height:640px"></iframe>
+<script>
+const frame = document.querySelector('iframe'), problems = [], KEY = 'ridvan-v1';
+let opened = 0;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const until = async ok => { for (let i = 0; i < 100; i++) { if (ok()) return true; await wait(20); } return false; };
+const load = url => new Promise(r => { frame.onload = () => r(frame.contentWindow); frame.src = url; });
+const check = (ok, what) => { if (!ok) problems.push(what); };
+
+(async () => {
+  /* Odd languages in a link, or saved by an earlier visit, must not stick */
+  for (const bad of ['constructor', '__proto__', 'xx']) {
+    localStorage.clear();
+    let w = await load('/?lang=' + bad);
+    check(w.R.state.lang === 'da' && w.document.querySelector('.tagline').textContent === w.R.text.da.tagline, `?lang=${bad} breaks the words`);
+    localStorage.setItem(KEY, JSON.stringify({ lang: bad }));
+    w = await load('/?again=' + bad);
+    check(w.R.state.lang === 'da', `saved language ${bad} is kept`);
+  }
+  for (const lang of ['da', 'en']) {
+    localStorage.setItem(KEY, JSON.stringify({ stars: 99, sound: false }));
+    const w = await load(`/?lang=${lang}`), d = w.document;
+    let at = 'front page';
+    w.addEventListener('error', e => problems.push(`${lang} ${at}: ${e.message}`));
+    w.addEventListener('unhandledrejection', e => problems.push(`${lang} ${at}: ${e.reason}`));
+    d.addEventListener('securitypolicyviolation', e => problems.push(`${lang} ${at}: blocked by ${e.violatedDirective}`));
+    check(w.R.state.lang === lang, `?lang=${lang} is ignored`);
+    for (const id of [...w.R.games.map(g => g.id), 'grown']) for (let n = 1; n <= (['duel', 'boss', 'grown'].includes(id) ? 1 : 5); n++) {
+      at = `${id} level ${n}`;
+      w.location.hash = '';
+      check(await until(() => d.body.dataset.view === 'home'), `${lang} ${at}: can't get home`);
+      w.R.setLevel(id, n);
+      w.location.hash = id;
+      check(await until(() => d.body.dataset.view === id && d.querySelector(id === 'grown' ? '#grown-page h1' : '#stage *')), `${lang} ${at}: doesn't open`);
+      await wait(40);
+      check(d.documentElement.scrollWidth <= w.innerWidth + 1, `${lang} ${at}: too wide for a phone`);
+      opened++;
+    }
+  }
+  /* Problems must have whole answers, and four different choices */
+  const { R } = frame.contentWindow;
+  for (let lv = 1; lv <= 5; lv++) for (let i = 0; i < 3000; i++) {
+    const p = R.plainProblem(lv), c = R.choices(p);
+    if (!Number.isInteger(p.ans) || p.ans < 0 || new Set(c).size !== 4 || !c.includes(p.ans)) { problems.push('bad problem: ' + JSON.stringify(p)); break; }
+  }
+})().catch(e => problems.push(String(e.stack || e))).then(() => fetch('/', { method: 'POST', body: JSON.stringify({ opened, problems }) }));
+</script>

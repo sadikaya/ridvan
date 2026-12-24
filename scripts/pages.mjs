@@ -220,6 +220,27 @@ for (const l of ['da', 'en']) {
 <section class="cols">${p.parts.map(([h, x]) => `<div><h2>${h}</h2><p>${x}</p></div>`).join('')}</section></main>` });
 }
 
+/* One page for wrong addresses, in both languages */
+fs.writeFileSync(OUT + '404.html', `<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Siden findes ikke | ridvan.dk</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5ec8f2">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+<header><a class="logo" href="/">Ridvan</a></header>
+<main><section class="top one"><div><h1>Ups! Her er ingen spil</h1><p class="lead">Siden findes ikke. Men Gumle venter på dig derhjemme.</p><a class="btn" href="${UI.da.home}">Til spillene</a></div></section>
+<section class="cols"><div lang="en"><h2>Oops! No games here</h2><p>This page does not exist. But Gumle is waiting for you at home.</p><a class="btn" href="${UI.en.home}">Go to the games</a></div></section></main>
+<footer><a href="${UI.da.base}">${UI.da.all}</a><a href="${UI.en.base}" lang="en">${UI.en.all}</a></footer>
+</body>
+</html>
+`);
+
 const both = [['/', null, 'da'], ...paths];
 fs.writeFileSync(OUT + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${both.map(([p, alt, l]) => `<url><loc>${SITE}${p}</loc>${alt ? `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${p}"/><xhtml:link rel="alternate" hreflang="${l === 'da' ? 'en' : 'da'}" href="${SITE}${alt}"/>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(OUT + 'robots.txt', `User-agent: *\nContent-Signal: search=yes, ai-input=yes\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);

@@ -4,6 +4,7 @@
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
   R.state = Object.assign({ lang: 'da', sound: true, stars: 0, hat: 'none', levels: {}, read: false, facts: {}, stats: {}, bosses: 0 }, saved);
+  if (!Object.keys(R.text).includes(R.state.lang)) R.state.lang = 'da';
   R.save = () => { try { localStorage.setItem(KEY, JSON.stringify(R.state)); } catch {} };
   R.t = (k, v = {}) => {
     const s = R.text[R.state.lang][k] ?? k;
