@@ -1,8 +1,8 @@
 /* Makes the games work without internet. Asks the network first, so updates show up at once. */
-const CACHE = 'ridvan-v4', SLOW = 4000;
+const CACHE = 'ridvan-v5', SLOW = 4000;
 const FILES = ['/', '/css/style.css', '/favicon.svg', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png',
   '/fonts/lilita-one-400.woff2', '/fonts/baloo-2-600.woff2', '/fonts/baloo-2-800.woff2',
-  ...['i18n', 'core', 'art', 'art2', 'problems', 'engine', 'main'].map(f => `/js/${f}.js`),
+  ...['i18n', 'core', 'art', 'art2', 'problems', 'engine', 'main', 'count'].map(f => `/js/${f}.js`),
   ...['monster', 'frog', 'pizza', 'meteor', 'clock', 'shop', 'garden', 'duel', 'boss'].map(f => `/js/games/${f}.js`)];
 
 self.addEventListener('install', e => e.waitUntil((async () => {
