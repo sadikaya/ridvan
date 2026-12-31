@@ -1,11 +1,11 @@
 name: Publish to ridvan.dk
 on:
+  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
-concurrency: publish
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -20,6 +20,8 @@ jobs:
       - run: npm test
   publish:
     needs: test
+    if: github.event_name != 'pull_request'
+    concurrency: publish
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
