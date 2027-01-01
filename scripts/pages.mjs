@@ -178,6 +178,7 @@ const page = ({ l, path, alt, title, desc, body, data }) => {
 <meta name="theme-color" content="#5ec8f2">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/pages.css">
+<script defer src="/flags.js"></script>
 <script defer src="/js/count.js"></script>
 ${data.map(ld).join('\n')}
 </head>
